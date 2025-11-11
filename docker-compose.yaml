@@ -1,0 +1,15 @@
+services:
+  database:
+    image: cassandra:5
+    volumes:
+      # - ./docker-configs/cassandra/config.yaml:/etc/cassandra/cassandra.yaml
+      - cassandra_data:/var/lib/cassandra
+      - cassandra_logs:/var/log/cassandra
+    ports:
+      - "9042:9042"
+
+volumes:
+  cassandra_data:
+    driver: local
+  cassandra_logs:
+    driver: local
